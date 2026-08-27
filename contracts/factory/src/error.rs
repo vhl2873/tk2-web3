@@ -6,5 +6,5 @@ use soroban_sdk::contracterror;
 pub enum Error {
     AlreadyInitialized = 1,
     NotInitialized = 2,
-    CampaignWasmNotSet = 3,
+    AllocationWasmNotSet = 3,
 }
