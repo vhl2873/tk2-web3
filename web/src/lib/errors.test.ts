@@ -3,26 +3,29 @@ import { describe, expect, it } from "vitest";
 import { mapContractError, mapError, mapWalletError } from "./errors";
 
 describe("mapContractError", () => {
-  it("ánh xạ đúng mã lỗi campaign", () => {
-    expect(mapContractError(1, "campaign")).toBe(
-      "Số tiền đóng góp không hợp lệ (phải lớn hơn 0).",
+  it("ánh xạ đúng mã lỗi allocation", () => {
+    expect(mapContractError(3, "allocation")).toBe(
+      "Số tiền không hợp lệ (phải lớn hơn 0).",
     );
-    expect(mapContractError(6, "campaign")).toBe(
-      "Quỹ của chiến dịch này đã được rút trước đó.",
+    expect(mapContractError(7, "allocation")).toBe(
+      "Tổng các phong bì vượt quá 70% khoản gửi — phần còn lại phải là tiền tự do.",
+    );
+    expect(mapContractError(11, "allocation")).toBe(
+      "Merchant chưa được xác minh đúng loại cho phong bì này.",
     );
   });
 
-  it("ánh xạ đúng mã lỗi registry và factory (không lẫn giữa 2 contract)", () => {
-    expect(mapContractError(1, "registry")).toBe(
-      "Registry đã được khởi tạo trước đó.",
+  it("ánh xạ đúng mã lỗi merchant_registry và factory (không lẫn giữa 2 contract)", () => {
+    expect(mapContractError(1, "merchant_registry")).toBe(
+      "Merchant registry đã được khởi tạo trước đó.",
     );
     expect(mapContractError(3, "factory")).toBe(
-      "Chưa cấu hình mã wasm cho campaign trên registry.",
+      "Factory chưa cấu hình mã wasm cho allocation.",
     );
   });
 
   it("trả về thông báo mặc định cho mã lỗi không xác định", () => {
-    expect(mapContractError(999, "campaign")).toContain("999");
+    expect(mapContractError(999, "allocation")).toContain("999");
   });
 });
 
@@ -99,11 +102,9 @@ describe("mapError — tổng hợp", () => {
 
   it("ánh xạ mã lỗi contract khi biết tên contract đang gọi", () => {
     const raw = new Error(
-      "HostError: Error(Contract, #2)\n\nEvent log (newest first):",
+      "HostError: Error(Contract, #9)\n\nEvent log (newest first):",
     );
-    expect(mapError(raw, "campaign")).toBe(
-      "Chiến dịch hiện không nhận đóng góp (đã hết hạn hoặc chưa bắt đầu).",
-    );
+    expect(mapError(raw, "allocation")).toBe("Phong bì này đã hết hạn.");
   });
 
   it("không đoán mã lỗi contract khi không biết contract đang gọi", () => {

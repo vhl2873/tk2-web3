@@ -1,36 +1,44 @@
-// Ánh xạ lỗi contract (registry/factory/campaign) và lỗi ví sang thông báo
-// tiếng Việt cho người dùng cuối.
+// Ánh xạ lỗi contract (merchant_registry/factory/allocation) và lỗi ví sang
+// thông báo tiếng Việt cho người dùng cuối.
 
-export type ContractName = "registry" | "factory" | "campaign";
+export type ContractName = "merchant_registry" | "factory" | "allocation";
 
-// Mã lỗi khớp đúng enum Error đã định nghĩa ở contracts/{registry,factory,campaign}/src/error.rs
-const REGISTRY_ERRORS: Record<number, string> = {
-  1: "Registry đã được khởi tạo trước đó.",
-  2: "Registry chưa được khởi tạo.",
-  3: "Bạn không có quyền thực hiện thao tác này.",
-  4: "Registry chưa cấu hình địa chỉ factory.",
-  5: "Registry chưa cấu hình mã wasm cho campaign.",
+// Mã lỗi khớp đúng enum Error đã định nghĩa ở
+// contracts/{merchant_registry,factory,allocation}/src/error.rs
+const MERCHANT_REGISTRY_ERRORS: Record<number, string> = {
+  1: "Merchant registry đã được khởi tạo trước đó.",
+  2: "Merchant registry chưa được khởi tạo.",
+  3: "Merchant này đã được đăng ký trước đó.",
+  4: "Không tìm thấy merchant này trong registry.",
 };
 
 const FACTORY_ERRORS: Record<number, string> = {
   1: "Factory đã được khởi tạo trước đó.",
   2: "Factory chưa được khởi tạo.",
-  3: "Chưa cấu hình mã wasm cho campaign trên registry.",
+  3: "Factory chưa cấu hình mã wasm cho allocation.",
 };
 
-const CAMPAIGN_ERRORS: Record<number, string> = {
-  1: "Số tiền đóng góp không hợp lệ (phải lớn hơn 0).",
-  2: "Chiến dịch hiện không nhận đóng góp (đã hết hạn hoặc chưa bắt đầu).",
-  3: "Chiến dịch chưa thất bại nên không thể hoàn tiền.",
-  4: "Bạn chưa đóng góp cho chiến dịch này nên không có gì để hoàn.",
-  5: "Chiến dịch chưa thành công nên chưa thể rút quỹ.",
-  6: "Quỹ của chiến dịch này đã được rút trước đó.",
+const ALLOCATION_ERRORS: Record<number, string> = {
+  1: "Khoản gửi này đã được nạp tiền trước đó.",
+  2: "Khoản gửi này chưa được nạp tiền.",
+  3: "Số tiền không hợp lệ (phải lớn hơn 0).",
+  4: "Hạn dùng của phong bì phải ở tương lai.",
+  5: "Quá nhiều phong bì trong một lần gửi.",
+  6: "Số tiền vượt quá giới hạn xử lý được (tràn số).",
+  7: "Tổng các phong bì vượt quá 70% khoản gửi — phần còn lại phải là tiền tự do.",
+  8: "Không tìm thấy phong bì này.",
+  9: "Phong bì này đã hết hạn.",
+  10: "Số dư phong bì không đủ.",
+  11: "Merchant chưa được xác minh đúng loại cho phong bì này.",
+  12: "Số dư tiền tự do không đủ.",
+  13: "Khoản gửi này đã được hoàn tiền trước đó.",
+  14: "Đã quá 24 giờ kể từ lúc gửi, không thể hoàn tiền nữa.",
 };
 
 const ERROR_TABLES: Record<ContractName, Record<number, string>> = {
-  registry: REGISTRY_ERRORS,
+  merchant_registry: MERCHANT_REGISTRY_ERRORS,
   factory: FACTORY_ERRORS,
-  campaign: CAMPAIGN_ERRORS,
+  allocation: ALLOCATION_ERRORS,
 };
 
 /** Ánh xạ mã lỗi (số) của một contract cụ thể sang thông báo tiếng Việt. */
