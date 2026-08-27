@@ -15,6 +15,15 @@ dependencies = [
 ]
 
 [[package]]
+name = "allocation"
+version = "0.1.0"
+dependencies = [
+ "merchant_registry",
+ "shared",
+ "soroban-sdk",
+]
+
+[[package]]
 name = "allocator-api2"
 version = "0.2.21"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -259,14 +268,6 @@ dependencies = [
  "proc-macro2",
  "quote",
  "syn 2.0.119",
-]
-
-[[package]]
-name = "campaign"
-version = "0.1.0"
-dependencies = [
- "shared",
- "soroban-sdk",
 ]
 
 [[package]]

@@ -4,7 +4,7 @@ members = [
     "contracts/shared",
     "contracts/merchant_registry",
     "contracts/factory",
-    "contracts/campaign",
+    "contracts/allocation",
 ]
 
 [workspace.package]

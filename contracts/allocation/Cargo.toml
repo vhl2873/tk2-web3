@@ -1,5 +1,5 @@
 [package]
-name = "campaign"
+name = "allocation"
 edition.workspace = true
 version.workspace = true
 
@@ -13,3 +13,4 @@ shared = { workspace = true }
 
 [dev-dependencies]
 soroban-sdk = { workspace = true, features = ["testutils"] }
+merchant_registry = { path = "../merchant_registry" }
