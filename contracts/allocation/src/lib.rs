@@ -24,7 +24,7 @@ const MAX_BOUND_PERCENT: i128 = 70;
 /// to this long after funding. CLAUDE.md invariant #5.
 const REFUND_WINDOW_SECS: u64 = 24 * 60 * 60;
 
-#[contractevent(topics = ["fund"])]
+#[contractevent(topics = ["fund"], data_format = "vec")]
 #[derive(Clone, Debug, Eq, PartialEq)]
 pub struct FundedEvent {
     #[topic]
@@ -37,7 +37,9 @@ pub struct FundedEvent {
 
 /// Topics `(receiver, merchant)`, data `(envelope_id, amount, remaining)` —
 /// the structured event shape CLAUDE.md calls out explicitly for redeem.
-#[contractevent(topics = ["redeem"])]
+/// `data_format = "vec"` keeps data a positional tuple in field declaration
+/// order (the default would sort fields alphabetically into a map instead).
+#[contractevent(topics = ["redeem"], data_format = "vec")]
 #[derive(Clone, Debug, Eq, PartialEq)]
 pub struct RedeemEvent {
     #[topic]
@@ -49,7 +51,7 @@ pub struct RedeemEvent {
     pub remaining: i128,
 }
 
-#[contractevent(topics = ["withdraw"])]
+#[contractevent(topics = ["withdraw"], data_format = "vec")]
 #[derive(Clone, Debug, Eq, PartialEq)]
 pub struct WithdrawFreeEvent {
     #[topic]
@@ -58,7 +60,7 @@ pub struct WithdrawFreeEvent {
     pub remaining: i128,
 }
 
-#[contractevent(topics = ["sweep"])]
+#[contractevent(topics = ["sweep"], data_format = "single-value")]
 #[derive(Clone, Debug, Eq, PartialEq)]
 pub struct SweptEvent {
     #[topic]
@@ -66,7 +68,7 @@ pub struct SweptEvent {
     pub amount: i128,
 }
 
-#[contractevent(topics = ["refund"])]
+#[contractevent(topics = ["refund"], data_format = "single-value")]
 #[derive(Clone, Debug, Eq, PartialEq)]
 pub struct RefundedEvent {
     #[topic]

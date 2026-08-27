@@ -12,7 +12,7 @@ use shared::{AllocationInfo, MAX_PAGE_SIZE};
 
 pub use error::Error;
 
-#[contractevent(topics = ["deployed"])]
+#[contractevent(topics = ["deployed"], data_format = "single-value")]
 #[derive(Clone, Debug, Eq, PartialEq)]
 pub struct DeployedEvent {
     #[topic]

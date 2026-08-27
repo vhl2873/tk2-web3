@@ -20,7 +20,7 @@ pub use error::Error;
 /// to the user, not silently assumed final.
 pub const MERCHANT_TIMELOCK_SECS: u64 = 24 * 60 * 60;
 
-#[contractevent(topics = ["merchant_added"])]
+#[contractevent(topics = ["merchant_added"], data_format = "vec")]
 #[derive(Clone, Debug, Eq, PartialEq)]
 pub struct MerchantAddedEvent {
     #[topic]
@@ -29,7 +29,7 @@ pub struct MerchantAddedEvent {
     pub active_at: u64,
 }
 
-#[contractevent(topics = ["merchant_revoked"])]
+#[contractevent(topics = ["merchant_revoked"], data_format = "single-value")]
 #[derive(Clone, Debug, Eq, PartialEq)]
 pub struct MerchantRevokedEvent {
     #[topic]
