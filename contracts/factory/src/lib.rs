@@ -6,11 +6,21 @@ mod storage;
 #[cfg(test)]
 mod test;
 
-use soroban_sdk::{contract, contractimpl, Address, BytesN, Env, Vec};
+use soroban_sdk::{contract, contractevent, contractimpl, Address, BytesN, Env, Vec};
 
 use shared::{AllocationInfo, MAX_PAGE_SIZE};
 
 pub use error::Error;
+
+#[contractevent(topics = ["deployed"])]
+#[derive(Clone, Debug, Eq, PartialEq)]
+pub struct DeployedEvent {
+    #[topic]
+    pub sender: Address,
+    #[topic]
+    pub receiver: Address,
+    pub allocation: Address,
+}
 
 #[contract]
 pub struct FactoryContract;
@@ -72,11 +82,18 @@ impl FactoryContract {
             &env,
             &AllocationInfo {
                 address: allocation_addr.clone(),
-                sender,
-                receiver,
+                sender: sender.clone(),
+                receiver: receiver.clone(),
                 created_at: env.ledger().timestamp(),
             },
         );
+
+        DeployedEvent {
+            sender,
+            receiver,
+            allocation: allocation_addr.clone(),
+        }
+        .publish(&env);
 
         Ok(allocation_addr)
     }
