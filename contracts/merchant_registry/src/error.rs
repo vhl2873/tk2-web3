@@ -6,7 +6,6 @@ use soroban_sdk::contracterror;
 pub enum Error {
     AlreadyInitialized = 1,
     NotInitialized = 2,
-    Unauthorized = 3,
-    FactoryNotSet = 4,
-    CampaignWasmNotSet = 5,
+    MerchantAlreadyRegistered = 3,
+    MerchantNotFound = 4,
 }

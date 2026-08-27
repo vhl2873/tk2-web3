@@ -1,5 +1,5 @@
 [package]
-name = "registry"
+name = "merchant_registry"
 edition.workspace = true
 version.workspace = true
 

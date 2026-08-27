@@ -750,7 +750,7 @@ checksum = "40404c3f5f511ec4da6fe866ddf6a717c309fdbb69fbbad7b0f3edab8f2e835f"
 name = "factory"
 version = "0.1.0"
 dependencies = [
- "registry",
+ "merchant_registry",
  "soroban-sdk",
 ]
 
@@ -1121,6 +1121,14 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "cf8baf1c55e62ffcace7a9f06f4bd9cd3f0c4beb022d3b367256b91b87513d98"
 
 [[package]]
+name = "merchant_registry"
+version = "0.1.0"
+dependencies = [
+ "shared",
+ "soroban-sdk",
+]
+
+[[package]]
 name = "num-bigint"
 version = "0.4.8"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -1320,14 +1328,6 @@ dependencies = [
  "proc-macro2",
  "quote",
  "syn 3.0.4",
-]
-
-[[package]]
-name = "registry"
-version = "0.1.0"
-dependencies = [
- "shared",
- "soroban-sdk",
 ]
 
 [[package]]
