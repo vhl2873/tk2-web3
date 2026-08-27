@@ -1,11 +1,12 @@
 name: Deploy to Testnet
 
-# Chỉ deploy tay `registry` hoặc `factory` — đây là 2 contract "hạ tầng",
-# mỗi contract chỉ deploy 1 lần rồi cấu hình (registry.set_factory,
-# factory.init...). KHÔNG có lựa chọn "campaign" ở đây: campaign cần
-# constructor args (creator/token/goal/deadline) riêng cho từng chiến dịch
-# cụ thể — nó luôn được tạo động qua factory.deploy_campaign(), không có ý
-# nghĩa để deploy tay một instance "mẫu" qua pipeline này.
+# Chỉ deploy tay `merchant_registry` hoặc `factory` — đây là 2 contract
+# "hạ tầng", mỗi contract chỉ deploy 1 lần rồi cấu hình
+# (factory.init(admin, merchant_registry_id)...). KHÔNG có lựa chọn
+# "allocation" ở đây: allocation cần constructor args (sender/receiver/
+# merchant_registry/token) riêng cho từng lần gửi cụ thể — nó luôn được
+# tạo động qua factory.deploy_allocation(), không có ý nghĩa để deploy tay
+# một instance "mẫu" qua pipeline này.
 
 on:
   workflow_dispatch:
@@ -15,9 +16,9 @@ on:
         required: true
         type: choice
         options:
-          - registry
+          - merchant_registry
           - factory
-        default: registry
+        default: merchant_registry
 
 env:
   STELLAR_CLI_VERSION: "27.1.0"
