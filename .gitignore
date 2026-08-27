@@ -1,0 +1,9 @@
+/target
+
+# soroban-sdk tự sinh khi chạy `cargo test` (ledger snapshot debug), không phải source
+**/test_snapshots/
+
+# harness state của Claude Code, không thuộc project
+/.claude/
+
+.DS_Store
